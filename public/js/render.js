@@ -150,6 +150,10 @@ function drawP(p){const T=TM[p.team],k=kz(p.x),u=S*k*1.12,bx=SX(p.x,p.z),gy=SY(p
   ty=by-(hc+.72+(A.up?.55:0))*u;}
   const lb=p.human?p.name:'🤖';cx.font=Math.round(u*(p.human?.34:.3))+'px Jua';cx.textAlign='center';cx.textBaseline='middle';const wd=cx.measureText(lb).width+u*.3;
   cx.fillStyle=p.human?T.d:'rgba(30,25,70,.5)';cx.beginPath();if(cx.roundRect)cx.roundRect(bx-wd/2,ty-u*.21,wd,u*.42,u*.2);else cx.rect(bx-wd/2,ty-u*.21,wd,u*.42);cx.fill();cx.fillStyle='#fff';cx.fillText(lb,bx,ty);
+  if(state==='serve'||state==='rally'||state==='point'){const g=p.gauge||0,bw=Math.max(wd,u*.9),bh=u*.09,gx=bx-bw/2,gy2=ty+u*.25,full=g>=1; // 슈퍼 스파이크 게이지
+    cx.fillStyle='rgba(30,25,70,.45)';cx.fillRect(gx-1,gy2-1,bw+2,bh+2);
+    cx.fillStyle=full?(Math.sin(performance.now()/90)>0?'#ffd23f':'#ff7a2e'):T.c;cx.fillRect(gx,gy2,bw*g,bh);
+    if(full){cx.font=Math.round(u*.24)+'px Jua';cx.lineWidth=3;cx.strokeStyle='#2a2350';cx.strokeText('🌟 MAX',bx+bw/2+u*.32,gy2+bh/2);cx.fillStyle='#ffd23f';cx.fillText('🌟 MAX',bx+bw/2+u*.32,gy2+bh/2);}}
   let txt='',col='#ffd23f';
   if(p.labelT>0){txt=p.label;col='#ffffff';}
   else if(p.human&&state==='rally'){const q=partnerOf(p);
@@ -162,6 +166,8 @@ function drawShadow(){const k=kz(ball.x),s=Math.max(.3,1-ball.y*.09);cx.fillStyl
   if(state==='rally'&&ball.resp&&ball.resp.human){const L=at(BR);if(L){cx.strokeStyle=TM[ball.resp.team].d;cx.lineWidth=4;const m=S*.3*kz(L.x),px=SX(L.x,L.z),py=SY(L.x);
     cx.beginPath();cx.moveTo(px-m,py-m*.6);cx.lineTo(px+m,py+m*.6);cx.moveTo(px+m,py-m*.6);cx.lineTo(px-m,py+m*.6);cx.stroke();}}}
 function drawBall(){const k=kz(ball.x),bx=SX(ball.x,ball.z),by=SY(ball.x,ball.y),r=BR*S*1.15*k*(1+ball.y*.03);
+  if(state==='rally'&&ball.super){cx.save();for(let i=5;i>0;i--){const t=i*.025;cx.globalAlpha=.16*(6-i);cx.fillStyle=i%2?'#ff7a2e':'#ffd23f'; // 슈퍼 스파이크: 불꽃 꼬리
+      cx.beginPath();cx.arc(SX(ball.x-ball.vx*t,ball.z-ball.vz*t),SY(ball.x-ball.vx*t,ball.y-ball.vy*t),r*(1+i*.18),0,7);cx.fill();}cx.restore();}
   if(state==='rally'&&(Math.hypot(ball.vx,ball.vz)>9)){cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=r*1.2;cx.lineCap='round';cx.beginPath();cx.moveTo(bx,by);cx.lineTo(bx-ball.vz*S*.04,by+ball.vx*S*.04*KZ+ball.vy*S*.03);cx.stroke();}
   cx.save();cx.translate(bx,by);cx.rotate(ball.rot);if(IMG.ball){cx.drawImage(IMG.ball,-r,-r,r*2,r*2);cx.restore();return;}const cols=['#ffffff','#ff5a5a','#ffffff','#ffd23f','#ffffff','#3d8bff'];
   for(let i=0;i<6;i++){cx.fillStyle=cols[i];cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,r,i*Math.PI/3,(i+1)*Math.PI/3);cx.fill();}
@@ -169,6 +175,8 @@ function drawBall(){const k=kz(ball.x),bx=SX(ball.x,ball.z),by=SY(ball.x,ball.y)
 function drawFx(f){const bx=SX(f.x,f.z),by=SY(f.x,f.y),a=f.t/.4;cx.globalAlpha=Math.min(1,a*1.5);
   if(f.k==='slash'){cx.strokeStyle=f.c;cx.lineWidth=S*.18;cx.lineCap='round';for(let i=0;i<3;i++){cx.beginPath();cx.moveTo(bx-S*(.9-i*.2),by-S*(.8-i*.5));cx.lineTo(bx+S*.6,by+S*(.2+i*.15));cx.stroke();}
     cx.fillStyle='#fff';cx.beginPath();for(let i=0;i<10;i++){const r=i%2?S*.25:S*.7*(1.2-a),an=i*Math.PI/5;cx.lineTo(bx+Math.cos(an)*r,by+Math.sin(an)*r);}cx.fill();}
+  else if(f.k==='super'){const a2=f.t/.6;cx.strokeStyle='#ffd23f';cx.lineWidth=S*.12;cx.beginPath();cx.arc(bx,by,S*(2.2-a2*1.6),0,7);cx.stroke(); // 슈퍼 스파이크: 퍼지는 고리와 별빛
+    cx.fillStyle='#fff';cx.beginPath();for(let i=0;i<16;i++){const r=i%2?S*.35:S*1.3*(1.3-a2),an=i*Math.PI/8;cx.lineTo(bx+Math.cos(an)*r,by+Math.sin(an)*r);}cx.fill();}
   else{cx.fillStyle=f.c;for(let i=0;i<6;i++){const an=i*Math.PI/3+f.t*4,r=S*.6*(1.2-a);cx.fillRect(bx+Math.cos(an)*r-3,by+Math.sin(an)*r-3,6,6);}}
   cx.globalAlpha=1;}
 // 속공 구역: 사람이 있는 팀이 토스할 차례면 네트에서 QUICK_NEAR 떨어진 곳에 점선

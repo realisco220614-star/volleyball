@@ -9,6 +9,7 @@ function updP(p,dt){let mx=0,mz=0;const spd=(p.human?HSPD:LV[cfg.lv].spd)*p.spd;
   if(!p.ground){mx*=p.block?.15:.45;mz*=p.block?.35:.45;}
   p.fwd=p.human&&mx*(-p.side)>.5;p.back=p.human&&mx*(-p.side)<-.5;p.rt=mz; // 네트 쪽 = 속공·페인트, 좌우 = 때리는 방향
   p.x+=mx*spd*dt;p.z+=mz*spd*dt;p.x=p.side*clamp(p.x*p.side,.45,9.6);p.z=clamp(p.z,-5.4,5.4);p.anim+=dt*Math.hypot(mx,mz)*11;
+  if(state==='serve'||state==='rally')p.gauge=Math.min(1,(p.gauge||0)+dt/BAL.superTime); // 슈퍼 스파이크 게이지
   const w=p.want;p.want={};
   if(state==='serve'&&p===server&&stT<1){
     if(p.human){if(w.jump&&p.ground){p.vy=p.jv;p.ground=false;sfx(300,.06,'sine',.15);}if(w.hit){doServe(p,{rt:mz});return;}} // 치기 = 일반 서브, 점프 → 치기 = 점프 서브
@@ -24,8 +25,9 @@ function updP(p,dt){let mx=0,mz=0;const spd=(p.human?HSPD:LV[cfg.lv].spd)*p.spd;
   if(p.stun>0)p.stun-=dt;
   p.act=Math.max(0,p.act-dt);p.poseT-=dt;if(p.poseT<=0)p.pose=null;p.labelT-=dt;
   if(state==='rally'&&ball.noHit<=0&&!p.block&&!(p.stun>0)){
-    if(p.human){if(p.act>0&&canReach(p,p.qWait?.6:.4)){p.act=0;hit(p,{fwd:p.fwd,back:p.back,rt:p.rt});}}
-    else if(canReach(p,.15)&&aiWantHit(p))hit(p);}}
+    const twice=ball.last===p&&ball.lastTeam===p.team&&!ball.byBlock; // 투터치 금지: 같은 사람이 두 번 연속 못 친다 (블로킹 다음은 괜찮음)
+    if(p.human){if(p.act>0&&canReach(p,p.qWait?.6:.4)){p.act=0;if(twice)lab(p,'✋ 짝꿍 차례!');else hit(p,{fwd:p.fwd,back:p.back,rt:p.rt});}}
+    else if(!twice&&canReach(p,.15)&&aiWantHit(p))hit(p);}}
 function step(dt){msgT=Math.max(0,msgT-dt);shake=Math.max(0,shake-dt);for(const p of P)updP(p,dt);
   if(state==='serve'){ball.x=server.x-server.side*.4;ball.z=server.z+.3;ball.y=server.y+2.9+(server.ground?Math.abs(Math.sin(stT*4))*.15:.5);stT-=dt;if(server.human&&stT<-7)doServe(server);}
   else if(state==='rally')ballStep(dt,true);

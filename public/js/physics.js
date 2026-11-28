@@ -11,7 +11,7 @@ function spikeV(xt,zt,sp){let T=Math.hypot(xt-ball.x,zt-ball.z,ball.y)/sp,v;for(
 function checkBlock(){if(ball.blocked)return;for(const p of P){if(!p.block||p.ground)continue;const wide=.65*TM[p.team].s.block**.6+p.tall*.3;
   if(ball.vx*p.side>0&&Math.abs(ball.x-p.x)<.6+BR&&Math.abs(ball.z-p.z)<wide&&ball.y>p.y+1.9&&ball.y<p.y+3.2+p.tall){
     const stuff=Math.random()<BAL.stuff*TM[p.team].s.block; // 꽂히는 블로킹: 공이 상대 코트 바닥으로 세게 / 아니면 살짝 튀어 오름
-    ball.blocked=true;ball.x=p.x-p.side*.7;ball.vx=-ball.vx*(stuff?.35:.3);ball.vz*=.4;ball.vy=stuff?-rnd(2.5,4.5):Math.max(2,-ball.vy*.2);ball.lastTeam=p.team;ball.last=p;touches=[0,0];ball.noHit=.3;ball.quick=false;ball.spike=stuff?BAL.stuffHit:0;
+    ball.blocked=true;ball.x=p.x-p.side*.7;ball.vx=-ball.vx*(stuff?.35:.3);ball.vz*=.4;ball.vy=stuff?-rnd(2.5,4.5):Math.max(2,-ball.vy*.2);ball.lastTeam=p.team;ball.last=p;ball.byBlock=true;ball.super=false;touches=[0,0];ball.noHit=.3;ball.quick=false;ball.spike=stuff?BAL.stuffHit:0;
     say((p.human?p.name+' ':'')+'블로킹 성공!',1);sfx(120,.2,'square',.25);burst(ball.x,ball.z,ball.y,'#ffffff',14);shake=.12;assignResp(null);return;}}}
 function ballStep(dt,scoring){const px=ball.x;ball.noHit-=dt;ball.vy-=G*dt;ball.x+=ball.vx*dt;ball.z+=ball.vz*dt;ball.y+=ball.vy*dt;ball.rot+=(Math.abs(ball.vx)+Math.abs(ball.vz))*dt*1.5;
   if(scoring)checkBlock();
