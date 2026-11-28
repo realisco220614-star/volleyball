@@ -34,8 +34,14 @@ basic.forever(function () {
     if (input.logoIsPressed()) {
         fifth = 1
     }
-    let a = input.buttonIsPressed(Button.A) ? 1 : 0
-    let b = input.buttonIsPressed(Button.B) ? 1 : 0
+    let a = 0
+    if (input.buttonIsPressed(Button.A)) {
+        a = 1
+    }
+    let b = 0
+    if (input.buttonIsPressed(Button.B)) {
+        b = 1
+    }
     bluetooth.uartWriteLine("" + input.acceleration(Dimension.X) + "," + input.acceleration(Dimension.Y) + "," + a + "," + b + "," + fifth)
     basic.pause(30)
 })
