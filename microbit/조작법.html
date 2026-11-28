@@ -1,0 +1,203 @@
+<title>비치발리볼 마이크로비트 조작법</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* 레이아웃: 해변 대회 안내문 — 위에 마이크로비트 그림과 세 가지 기본 조작, 아래로 상황별 표와 연결·문제 해결
+   한 가지 모습(밝은 여름 해변)으로만 디자인한다 */
+:root{
+  --sand:#fbf1d6; --card:#fffaf0; --ink:#2a2350; --sub:#5f5677; --line:#ead9ae;
+  --sea:#1e7fd0; --sun:#ffb400; --coral:#ff5a3c; --leaf:#2e9e5b;
+  --display:'Jua',system-ui,sans-serif; --body:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:860px;margin:0 auto;padding-block:28px 56px;display:grid;gap:28px}
+h1,h2,h3{font-family:var(--display);font-weight:normal;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,6vw,44px);color:var(--coral)}
+h2{font-size:26px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:12px;height:26px;border-radius:6px;background:var(--sea)}
+h3{font-size:21px}
+p{margin:0}
+.lead{color:var(--sub);max-width:62ch}
+header{display:grid;gap:8px}
+
+/* 마이크로비트 그림 + 기본 조작 세 가지 */
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center}
+.board{width:100%;height:auto;max-width:300px;justify-self:center}
+.controls{display:grid;gap:12px}
+.ctl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:12px 14px}
+.key{font-family:var(--display);font-size:20px;color:#fff;border-radius:14px;min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;padding:4px}
+.k-tilt{background:var(--sea)}.k-a{background:var(--leaf)}.k-b{background:var(--coral)}
+.ctl b{font-family:var(--display);font-weight:normal;font-size:20px;display:block}
+.ctl span{color:var(--sub)}
+
+/* 상황별 표 */
+.tablewrap{overflow-x:auto;border-radius:18px;border:3px solid var(--line);background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:2px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--display);font-weight:normal;font-size:17px;background:#f6e6bd}
+td:first-child{font-family:var(--display);font-size:18px;white-space:nowrap}
+table.dev{min-width:720px}
+table.dev td{font-size:15px}
+.say{display:inline-block;font-family:var(--display);font-size:14px;background:var(--ink);color:#fff;border-radius:8px;padding:1px 8px;margin-top:4px}
+.chip{display:inline-block;font-family:var(--display);font-size:15px;color:#fff;border-radius:8px;padding:0 7px;margin:0 1px}
+.ca{background:var(--leaf)}.cb{background:var(--coral)}.ct{background:var(--sea)}
+
+/* 방향 안내 */
+.dir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.box{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:8px;align-content:start}
+.box.warn{border-color:var(--sun)}
+.box ul,.box ol{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:12px 14px}
+.steps li::before{content:counter(s);font-family:var(--display);font-size:20px;color:#fff;background:var(--sea);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+.fix{display:grid;gap:10px}
+.fix div{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:12px 14px}
+.fix b{font-family:var(--display);font-weight:normal;font-size:18px;display:block}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:#f3e6c8;border-radius:6px;padding:1px 6px}
+@media (max-width:640px){.hero,.dir{grid-template-columns:minmax(0,1fr)}.board{max-width:240px}}
+</style>
+
+<main>
+<header>
+  <h1>🎮 마이크로비트로 비치발리볼 하기</h1>
+  <p class="lead">버튼 두 개와 기울이기만 알면 돼요. 치기 하나가 상황에 따라 리시브, 토스, 스파이크, 블로킹으로 바뀌고, 선수 머리 위 안내 글자가 지금 무엇을 하면 되는지 알려 줘요.</p>
+</header>
+
+<section class="hero" aria-label="기본 조작">
+  <svg class="board" viewBox="0 0 300 250" role="img" aria-label="마이크로비트 앞면: 왼쪽 A 버튼, 오른쪽 B 버튼, 위쪽 로고">
+    <rect x="10" y="20" width="280" height="210" rx="26" fill="#2a2350"/>
+    <rect x="10" y="200" width="280" height="30" rx="10" fill="#c9a21a"/>
+    <g fill="#ffd23f">
+      <rect x="20" y="206" width="34" height="20" rx="4"/><rect x="246" y="206" width="34" height="20" rx="4"/><rect x="131" y="206" width="38" height="20" rx="4"/>
+    </g>
+    <ellipse cx="150" cy="44" rx="22" ry="11" fill="none" stroke="#ffd23f" stroke-width="4"/>
+    <g fill="#ff5a3c">
+      <rect x="99" y="74" width="14" height="14" rx="3"/><rect x="123" y="74" width="14" height="14" rx="3"/><rect x="147" y="74" width="14" height="14" rx="3"/><rect x="171" y="74" width="14" height="14" rx="3"/><rect x="195" y="74" width="14" height="14" rx="3"/>
+      <rect x="147" y="98" width="14" height="14" rx="3"/><rect x="147" y="122" width="14" height="14" rx="3"/><rect x="147" y="146" width="14" height="14" rx="3"/>
+      <rect x="123" y="146" width="14" height="14" rx="3"/><rect x="123" y="170" width="14" height="14" rx="3" opacity=".25"/>
+      <rect x="99" y="98" width="14" height="14" rx="3" opacity=".25"/><rect x="195" y="98" width="14" height="14" rx="3" opacity=".25"/><rect x="171" y="170" width="14" height="14" rx="3" opacity=".25"/>
+    </g>
+    <circle cx="52" cy="128" r="22" fill="#2e9e5b"/><text x="52" y="136" text-anchor="middle" font-family="Jua,sans-serif" font-size="24" fill="#fff">A</text>
+    <circle cx="248" cy="128" r="22" fill="#ff5a3c"/><text x="248" y="136" text-anchor="middle" font-family="Jua,sans-serif" font-size="24" fill="#fff">B</text>
+    <text x="150" y="14" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#5f5677">로고 = 점프</text>
+    <text x="52" y="172" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#ffd23f">점프</text>
+    <text x="248" y="172" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#ffd23f">치기</text>
+  </svg>
+  <div class="controls">
+    <div class="ctl"><div class="key k-tilt">기울<br>이기</div><div><b>이동</b><span>기울인 쪽으로 달려요. 앞으로 기울이면 화면 위쪽, 오른쪽으로 기울이면 화면 오른쪽. 살짝(5° 정도)은 무시해요.</span></div></div>
+    <div class="ctl"><div class="key k-a">A<br>로고</div><div><b>점프</b><span>A 버튼을 누르거나 로고(위쪽 금색 타원)를 만져요.</span></div></div>
+    <div class="ctl"><div class="key k-b">B<br>휘두<br>르기</div><div><b>치기</b><span>B 버튼을 누르거나 마이크로비트를 세게 휘둘러요. 누르고 있어도 한 번만 쳐요.</span></div></div>
+  </div>
+</section>
+
+<section style="display:grid;gap:14px">
+  <h2>상황별로 이렇게</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>상황</th><th>이렇게 해요</th><th>그러면</th></tr></thead>
+    <tbody>
+      <tr><td>서브</td><td><span class="chip cb">B</span></td><td>일반 서브 (높게 넘어가요)</td></tr>
+      <tr><td>점프 서브</td><td><span class="chip ca">A</span> 점프 → 공중에서 <span class="chip cb">B</span> · 좌우로 <span class="chip ct">기울이면</span> 그쪽으로</td><td>세고 낮게 날아가요<br><span class="say">💥 점프 서브!</span></td></tr>
+      <tr><td>리시브</td><td>공이 오면 <span class="chip cb">B</span> (첫 번째 터치)</td><td>짝꿍에게 올려 줘요<br><span class="say">▼ 치기 (리시브)</span></td></tr>
+      <tr><td>오픈 토스</td><td><span class="chip cb">B</span> (두 번째 터치)</td><td>높고 넓게 올라가요. 공격수는 보고 달려가 점프</td></tr>
+      <tr><td>속공 토스</td><td><span class="chip ct">네트 쪽으로 기울인 채</span> <span class="chip cb">B</span></td><td>짝꿍이 <b>⚡ 속공 구역</b> 안에 있으면 낮고 빠른 공이 바로 손으로. 구역 밖이면 오픈 토스가 돼요</td></tr>
+      <tr><td>속공 콜</td><td>컴퓨터 짝꿍이 토스하기 전에, 속공 구역 안에서 <span class="chip ca">A</span></td><td>토스와 함께 자동으로 뛰어요. 공이 오면 <span class="chip cb">B</span>만!<br><span class="say">⚡ 속공 콜!</span></td></tr>
+      <tr><td>스파이크</td><td><span class="chip ca">A</span> 점프 → 공중에서 <span class="chip cb">B</span></td><td>아무 쪽도 안 기울이면 가운데로<br><span class="say">💥 스파이크!</span></td></tr>
+      <tr><td>방향 스파이크</td><td>좌우로 <span class="chip ct">기울인 채</span> 공중에서 <span class="chip cb">B</span></td><td>그쪽 끝으로 때려요</td></tr>
+      <tr><td>깊은 스파이크</td><td><span class="chip ct">네트 반대쪽으로 기울인 채</span> 공중에서 <span class="chip cb">B</span></td><td>상대 코트 뒤쪽 깊게</td></tr>
+      <tr><td>페인트</td><td><span class="chip ct">네트 쪽으로 기울인 채</span> 공중에서 <span class="chip cb">B</span></td><td>네트 바로 너머로 살짝<br><span class="say">🤏 페인트</span></td></tr>
+      <tr><td>블로킹</td><td>상대가 공격할 때 네트 앞에서 <span class="chip ca">A</span> 또는 <span class="chip cb">B</span></td><td>두 팔 쭉 뻗고 뛰어요<br><span class="say">🧱 블로킹!</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="lead">한 팀은 세 번 안에 넘겨야 해요. 세 번째 터치를 땅에서 치면 그냥 넘기기가 돼요. 공이 떨어질 곳에는 ✕ 표시가 나와요.</p>
+</section>
+
+<section style="display:grid;gap:14px">
+  <h2>기기별로 한눈에: 스파이크 방향·페인트·서브</h2>
+  <p class="lead">방향은 모두 <b>치는 순간에 누르고 있는 방향</b>으로 정해져요. 스파이크는 점프한 뒤 공중에서 쳐야 해요.</p>
+  <div class="tablewrap">
+  <table class="dev">
+    <thead><tr><th>하고 싶은 것</th><th>⌨ 1P 방향키</th><th>⌨ 2P WASD</th><th>📱 휴대폰·태블릿</th><th>🎮 마이크로비트</th></tr></thead>
+    <tbody>
+      <tr><td>점프</td><td><code>]</code></td><td><code>V</code></td><td>점프 버튼</td><td>A · 로고</td></tr>
+      <tr><td>치기</td><td><code>[</code></td><td><code>스페이스</code></td><td>치기 버튼</td><td>B · 휘두르기</td></tr>
+      <tr><td>가운데 스파이크</td><td>방향키 안 누르고 <code>[</code></td><td>안 누르고 <code>스페이스</code></td><td>조이스틱 놓고 치기</td><td>안 기울이고 B</td></tr>
+      <tr><td>왼쪽·오른쪽 끝</td><td><code>←</code>/<code>→</code> + <code>[</code></td><td><code>A</code>/<code>D</code> + <code>스페이스</code></td><td>조이스틱 왼쪽·오른쪽 + 치기</td><td>왼쪽·오른쪽으로 기울인 채 B</td></tr>
+      <tr><td>깊게</td><td>네트 반대쪽 키 + <code>[</code></td><td>네트 반대쪽 키 + <code>스페이스</code></td><td>조이스틱 네트 반대쪽 + 치기</td><td>네트 반대쪽으로 기울인 채 B</td></tr>
+      <tr><td>페인트</td><td>네트 쪽 키 + <code>[</code></td><td>네트 쪽 키 + <code>스페이스</code></td><td>조이스틱 네트 쪽 + 치기</td><td>네트 쪽으로 기울인 채 B</td></tr>
+      <tr><td>속공 토스</td><td colspan="4">두 번째 터치(토스)에서 <b>네트 쪽 + 치기</b>. 짝꿍이 ⚡ 속공 구역 안에 있어야 해요.</td></tr>
+      <tr><td>점프 서브</td><td colspan="4">점프 → 공중에서 치기. 이때 왼쪽·오른쪽을 누르고 있으면 그쪽으로 날아가요. 땅에서 치기만 하면 일반 서브.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="dir">
+    <div class="box">
+      <h3>"네트 쪽"은 팀마다 달라요</h3>
+      <ul>
+        <li><b>아래 팀</b>: 네트 쪽 = <code>↑</code> · <code>W</code> · 조이스틱 위 · 앞으로 기울이기</li>
+        <li><b>위 팀</b>: 네트 쪽 = <code>↓</code> · <code>S</code> · 조이스틱 아래 · 몸 쪽으로 기울이기</li>
+        <li>2P 대결에서 <b>2P는 위 팀</b>이라 <code>S</code>가 페인트, <code>W</code>가 깊게예요. 협동이면 2P도 아래 팀이에요.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>섞어서 쓰기</h3>
+      <ul>
+        <li>깊게 + 왼쪽·오른쪽 = 상대 코트 뒤쪽 구석</li>
+        <li>페인트 + 왼쪽·오른쪽 = 네트 너머 그쪽으로 살짝</li>
+        <li>컴퓨터 1P·2P는 한 키보드로 같이 해도 키가 서로 막히지 않아요.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="display:grid;gap:14px">
+  <h2>기울이는 방향은 화면 기준</h2>
+  <div class="dir">
+    <div class="box">
+      <h3>⬇ 아래 팀 (등이 보이는 팀)</h3>
+      <ul>
+        <li>네트는 화면 <b>위쪽</b>이에요.</li>
+        <li>네트 쪽 = 마이크로비트를 <b>앞으로</b> 기울이기</li>
+        <li>네트 반대쪽 = <b>몸 쪽으로</b> 기울이기</li>
+      </ul>
+    </div>
+    <div class="box warn">
+      <h3>⬆ 위 팀 (얼굴이 보이는 팀)</h3>
+      <ul>
+        <li>네트는 화면 <b>아래쪽</b>이에요.</li>
+        <li>네트 쪽 = <b>몸 쪽으로</b> 기울이기</li>
+        <li>네트 반대쪽 = <b>앞으로</b> 기울이기</li>
+      </ul>
+    </div>
+  </div>
+  <p class="lead">⚡ 속공 구역은 네트에서 2m까지예요. 코트에 점선으로 늘 그려져 있고, 우리 팀이 토스할 차례가 되면 팀 색으로 칠해지며 반짝여요.</p>
+</section>
+
+<section style="display:grid;gap:14px">
+  <h2>연결하기</h2>
+  <ol class="steps">
+    <li><div>마이크로비트(V2)에 비치발리볼 프로그램(또는 블록 대시 레이스 프로그램)을 넣어요. 화면에 하트가 보이면 준비 끝.</div></li>
+    <li><div>컴퓨터·안드로이드는 <b>크롬</b>, 아이폰·아이패드는 <b>Bluefy</b> 앱으로 게임을 열어요.</div></li>
+    <li><div>시작 화면의 내 선수 칸에서 <b>🎮 마이크로비트</b>를 고르고 <b>🎮 연결하기</b>를 눌러요.</div></li>
+    <li><div>목록에서 <code>BBC micro:bit [...]</code>를 골라요. 연결되면 마이크로비트 화면에 <b>내 선수 번호</b>(1~4)가 나와요.</div></li>
+    <li><div>연결 버튼 옆 화살표를 보며 기울여 봐요. 앞으로 기울였는데 ⬇가 나오면 <b>↕ 앞뒤 반대</b>를 눌러요. B를 누르면 "치기!", A를 누르면 "점프!"가 떠요.</div></li>
+    <li><div>모두 연결되면 <b>▶ 경기 시작</b>! 연결 안 된 마이크로비트 선수가 있으면 시작이 안 돼요.</div></li>
+  </ol>
+</section>
+
+<section style="display:grid;gap:14px">
+  <h2>문제가 생기면</h2>
+  <div class="fix">
+    <div><b>경기 중에 연결이 끊겼어요</b>게임이 저절로 멈춰요. 마이크로비트 전원을 확인하고 멈춤 화면의 <b>🎮 다시 연결</b>을 누른 뒤 <b>▶ 이어 하기</b>. 경기는 그대로 이어져요.</div>
+    <div><b>목록에 마이크로비트가 안 나와요</b>전원과 프로그램을 확인해요. 다른 기기에 이미 연결되어 있으면 안 보여요. MakeCode 프로젝트 설정에서 "No Pairing Required"가 켜져 있어야 해요.</div>
+    <div><b>앞뒤가 반대로 움직여요</b>시작 화면에서 <b>↕ 앞뒤 반대</b>를 누르면 그 선수만 바뀌어요.</div>
+    <div><b>휘둘러도 안 쳐져요</b>조금 더 세게 휘둘러요. 블록 대시 레이스 프로그램이라면 다섯째 값을 가속도 <b>힘(strength)</b>으로 바꿔야 휘두르기가 돼요. 그래도 안 되면 B 버튼으로 쳐요.</div>
+    <div><b>"이 브라우저는 블루투스 연결이 안 돼요"</b>크롬(컴퓨터·안드로이드) 또는 Bluefy(아이폰·아이패드)로 다시 열어요.</div>
+  </div>
+</section>
+</main>
