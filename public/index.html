@@ -16,25 +16,33 @@
 <div id="menu" class="ov"><div class="card">
   <h1>블록 비치발리볼</h1>
   <p class="sub">학교 대항 2:2 해변 배구! 빈자리는 컴퓨터가 채워 줘요.</p>
+  <div class="row" id="playRow"><span class="seg" id="playSeg"></span></div>
+  <div class="row hide" id="joinRow"><span class="lab">방 번호</span><input id="codeIn" type="text" inputmode="numeric" maxlength="4" placeholder="4자리" autocomplete="off" aria-label="방 번호 4자리"></div>
+  <div id="roomBox" class="hide"><div class="rcode">방 번호 <b id="roomCode"></b></div><p class="sub" id="roomTip"></p><p class="rinfo hide" id="roomInfo"></p><div id="seats"></div></div>
+  <div id="setBox">
   <div class="teams">
     <div class="tbox"><h3>⬇ 아래 팀 학교</h3><div class="schs" id="sch0"></div><div class="stats" id="st0"></div></div>
     <div class="tbox"><h3>⬆ 위 팀 학교</h3><div class="schs" id="sch1"></div><div class="stats" id="st1"></div></div>
   </div>
+  <div id="localBox">
   <div class="row"><span class="lab">2P</span><span class="seg" id="p2Seg"></span></div>
   <div class="row" id="p2SideRow"><span class="lab">2P 자리</span><span class="seg" id="sideSeg"></span></div>
-  <div class="row"><span class="lab">점수</span><span class="seg" id="goalSeg"></span><span class="lab">컴퓨터</span><span class="seg" id="lvSeg"></span></div>
+  </div>
+  <div class="row"><span class="lab">점수</span><span class="seg" id="goalSeg"></span><span class="lab" id="lvLab">컴퓨터</span><span class="seg" id="lvSeg"></span></div>
+  </div>
   <div class="row"><span class="lab">도우미</span><span class="seg" id="asSeg"></span></div>
   <div id="plist"></div>
   <div class="keys"><b>1P 방향키·터치</b> 이동 · <b>[</b> 치기 · <b>]</b> 점프 &nbsp;|&nbsp; <b>2P WASD</b> 이동 · <b>스페이스</b> 치기 · <b>V</b> 점프<br>
     <b>🎮</b> 기울여 이동 · <b>B·휘두르기</b> 치기 · <b>A·로고</b> 점프</div>
   <div id="note"></div>
-  <button class="big" id="startBtn">▶ 경기 시작</button>
+  <button class="big" id="startBtn">▶ 경기 시작</button><button class="big alt hide" id="leaveBtn">방 나가기</button>
   <details><summary>경기 방법 · 속공과 오픈 토스</summary>
     <b>치기 버튼 하나로</b> 상황에 맞게 바뀌어요: 첫 번째 = 리시브, 두 번째 = 토스, 점프 중 = 스파이크, 상대가 공격할 때 네트 앞 = 블로킹.<br>
     <b>오픈 토스</b>: 그냥 치기로 토스하면 높고 넓게 올라가요. 공격수는 공을 보고 달려가 점프 → 치기!<br>
     <b>속공</b>: 토스할 때 <b>네트 쪽 방향키(아래 팀은 ↑)를 누른 채 치기</b>. 공격수가 바로 점프하고 낮고 빠른 공이 손에 딱 맞게 가요. 블로킹이 따라오기 어려워요.<br>
     <b>컴퓨터 짝꿍이 토스할 때</b>: 짝꿍이 공을 받기 전에 점프 버튼을 누르면 <b>속공 콜</b>! 토스와 동시에 자동으로 뛰어오르니, 공이 오면 치기만 누르면 돼요. 안 누르면 오픈 토스가 와요.<br><b>때리는 방향</b>: 스파이크할 때 ← → 를 같이 누르면 그쪽 끝으로, 아무것도 안 누르면 가운데로, 뒤쪽(아래 팀은 ↓)을 누르면 깊게 때려요. 네트 쪽(↑)을 누르면 살짝 넘기는 <b>페인트</b>!<br>
     한 점마다 짝꿍끼리 앞·뒤 자리를 바꾸고, 뒤에 선 사람이 서브해요. <b>치기 = 일반 서브</b>, <b>점프하고 공중에서 치기 = 점프 서브</b>(세고 낮게 날아가요, ← →로 방향).<br>
+    <b>방 만들기</b>: 기기마다 한 명씩 2:2. 방장이 방을 만들면 나오는 4자리 번호를 친구가 "방 들어가기"에 넣어요. 빈자리는 컴퓨터가 맡아요. 학교 인터넷이 막으면 휴대폰 데이터로 해 보세요.<br>
     <b>마이크로비트</b>: 블록 대시 레이스 코드를 그대로 쓰면 돼요. 마지막 칸을 <b>가속도(mg) 힘(strength)</b>으로 바꾸면 휘두르기로 칠 수 있어요. 컴퓨터·안드로이드는 크롬, 아이폰·아이패드는 Bluefy 앱. Claude 화면 안에서는 막힐 수 있어요.
   </details>
 </div></div>
@@ -55,6 +63,7 @@
 <script src="js/rules.js"></script>
 <script src="js/ai.js"></script>
 <script src="js/input.js"></script>
+<script src="js/net.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/render.js"></script>
 <script src="js/menu.js"></script>

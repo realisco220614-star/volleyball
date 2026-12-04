@@ -39,9 +39,9 @@ const cleanName=v=>String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,NAME_
 // 받침 있으면 a(이·은·을), 없으면 b(가·는·를). 숫자·영어 끝도 읽는 소리로 판단
 const josa=(w,a,b)=>{const ch=String(w).slice(-1),c=ch.charCodeAt(0);if(c>=0xAC00&&c<=0xD7A3)return (c-0xAC00)%28?a:b;
   if(/[0136789]/.test(ch))return a;if(/[lmnrLMNR]/.test(ch))return a;return b;};
-const cfg={mode:'vs',target:11,lv:'normal',assist:true,sch:[0,3],inp:{1:'arrows',2:'wasd',3:'mb',4:'mb'},flip:{},names:{},acc:{}};
+const cfg={mode:'vs',target:11,lv:'normal',assist:true,sch:[0,3],inp:{1:'arrows',2:'wasd',3:'mb',4:'mb'},flip:{},names:{},acc:{},play:'local'};
 try{const s=JSON.parse(localStorage.getItem('bv4.cfg')||'null');if(s){if(HUMANS[s.mode])cfg.mode=s.mode;if([7,11,15].includes(s.target))cfg.target=s.target;if(LV[s.lv])cfg.lv=s.lv;cfg.assist=s.assist!==false;
-  if(Array.isArray(s.sch))cfg.sch=s.sch.map(v=>clamp(v|0,0,3));if(s.inp)for(const k of[1,2,3,4])if(INPUTS.some(o=>o[0]===s.inp[k]))cfg.inp[k]=s.inp[k];if(s.flip)cfg.flip=s.flip;
+  if(Array.isArray(s.sch))cfg.sch=s.sch.map(v=>clamp(v|0,0,3));if(s.inp)for(const k of[1,2,3,4])if(INPUTS.some(o=>o[0]===s.inp[k]))cfg.inp[k]=s.inp[k];if(s.flip)cfg.flip=s.flip;if(['local','host','join'].includes(s.play))cfg.play=s.play;
   for(const k of[1,2,3,4]){if(s.names&&typeof s.names[k]==='string')cfg.names[k]=cleanName(s.names[k]);
     if(s.acc&&s.acc[k]&&typeof s.acc[k]==='object'){cfg.acc[k]={};for(const [a] of ACC)cfg.acc[k][a]=!!s.acc[k][a];}}}}catch(_){}
 const save=()=>{try{localStorage.setItem('bv4.cfg',JSON.stringify(cfg));}catch(_){}};

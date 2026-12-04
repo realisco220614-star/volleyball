@@ -68,3 +68,15 @@ summary{cursor:pointer;font-size:16px;color:#2a2350}
 .acc{font:inherit;font-size:15px;border:2px solid #eee3c8;background:#fff;color:#5a4a2a;border-radius:20px;padding:5px 10px;min-height:36px;cursor:pointer}
 .acc.on{background:#2a2350;border-color:#2a2350;color:#fff}
 @media (max-height:520px){.pv{width:96px;height:72px}.cust input{font-size:14px;padding:4px 8px}.acc{font-size:13px;min-height:30px;padding:3px 8px}}
+/* 방 놀이 */
+#codeIn{font:inherit;font-size:26px;width:5.2em;text-align:center;letter-spacing:.25em;padding:6px 8px;border:3px solid #f3e6c8;border-radius:12px;background:#fffdf6;color:#2a2350;user-select:text;-webkit-user-select:text}
+#codeIn:focus{outline:none;border-color:#2a2350}
+#roomBox{background:#fff;border:3px solid #ffd23f;border-radius:18px;padding:10px;margin:8px 0}
+.rcode{font-size:18px;color:#6a5f80}.rcode b{display:inline-block;font-size:40px;letter-spacing:.18em;color:#ff5a3c;margin-left:6px;vertical-align:-5px}
+.rinfo{margin:0 0 6px;font-size:16px;color:#2a2350}
+#seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+.seat{display:flex;align-items:center;gap:6px;background:#fffaf0;border:3px solid #f3e6c8;border-radius:14px;padding:6px 8px;font:inherit;font-size:16px;color:#2a2350;text-align:left;min-height:44px}
+.seat.me{border-color:#2a2350}.seat.click{cursor:pointer}.seat .tag{font-size:14px;padding:3px 8px;flex:none}
+.seat .pname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.seat .swap{color:#6a5f80}
+.big:disabled{opacity:.6;cursor:default;transform:none}
+@media (max-width:620px){#seats{grid-template-columns:minmax(0,1fr)}}

@@ -2,7 +2,8 @@
 // ---------- 사람 입력 (화면 기준: ↑ = 화면 위쪽) ----------
 const keys={},joy={x:0,y:0,on:false,id:null,cx:0,cy:0};
 const humanBy=n=>P.find(p=>p.human&&p.num===n);
-function humanMove(p){const m=cfg.inp[p.num];let up=0,rt=0;
+function humanMove(p){if(p.netMv)return p.netMv; // 방장 기기: 다른 기기 선수는 받은 움직임
+  const m=cfg.inp[p.num];let up=0,rt=0;
   if(m==='arrows'){rt=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);up=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0);if(joy.on){rt=joy.x;up=-joy.y;}}
   else if(m==='wasd'){rt=(keys.KeyD?1:0)-(keys.KeyA?1:0);up=(keys.KeyW?1:0)-(keys.KeyS?1:0);}
   else{const c=MB[p.num];if(c&&c.on){rt=c.tx;up=-c.ty*(cfg.flip[p.num]?-1:1);}}

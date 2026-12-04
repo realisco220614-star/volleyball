@@ -2,7 +2,7 @@
 // ---------- 한 걸음 ----------
 function updP(p,dt){let mx=0,mz=0;const spd=(p.human?HSPD:LV[cfg.lv].spd)*p.spd;
   if(state==='rally'){if(p.human){[mx,mz]=humanMove(p);
-      if(cfg.assist&&Math.hypot(mx,mz)<.15&&ball.resp===p){const L=at(ball.tgtY);if(L){const dx=L.x-p.x,dz=L.z-p.z,d=Math.hypot(dx,dz);if(d>.1){const k=Math.min(.8,d/.8);mx=dx/d*k;mz=dz/d*k;}}}}
+      if((p.conn?p.assist:cfg.assist)&&Math.hypot(mx,mz)<.15&&ball.resp===p){const L=at(ball.tgtY);if(L){const dx=L.x-p.x,dz=L.z-p.z,d=Math.hypot(dx,dz);if(d>.1){const k=Math.min(.8,d/.8);mx=dx/d*k;mz=dz/d*k;}}}}
     else{const T=aiTarget(p,dt),dx=T.x-p.x,dz=T.z-p.z,d=Math.hypot(dx,dz);if(d>.08){const k=Math.min(1,d/.35);mx=dx/d*k;mz=dz/d*k;}}}
   else if(state==='serve'&&p!==server){const h=homeOf(p),dx=h.x-p.x,dz=h.z-p.z,d=Math.hypot(dx,dz);if(d>.05){const k=Math.min(.8,d/.5);mx=dx/d*k;mz=dz/d*k;}}
   if(p.stun>0){mx*=.2;mz*=.2;}
@@ -20,7 +20,7 @@ function updP(p,dt){let mx=0,mz=0;const spd=(p.human?HSPD:LV[cfg.lv].spd)*p.spd;
     else{const q=partnerOf(p),callable=p.human&&!q.human&&ball.resp===q&&ball.respTeam===p.team&&ball.lastTeam===p.team&&touches[p.team]===1&&Math.abs(p.x)<4.5;
       if(w.jump&&p.ground&&callable){if(!p.qCall){p.qCall=true;lab(p,'⚡ 속공 콜!');sfx(820,.06,'square',.15);}} // 짝꿍 토스 전에 점프 = 속공 콜 (토스와 함께 자동 점프)
       else if(w.jump&&p.ground){p.vy=p.jv;p.ground=false;sfx(300,.06,'sine',.15);}
-      if(w.hit)p.act=p.qWait?1.2:.35;}}
+      if(w.hit)p.act=p.qWait?1.2:p.conn?.55:.35;}} // 다른 기기에서 온 치기는 늦게 도착하니 넉넉하게(.55초) 기다린다
   if(!p.ground){p.vy-=PG*dt;p.y+=p.vy*dt;if(p.y<=0){p.y=0;p.vy=0;p.ground=true;if(p.block)p.stun=.35;p.block=false;p.qWait=false;}} // 블로킹하고 내려오면 0.35초 자세 잡기
   if(p.stun>0)p.stun-=dt;
   p.act=Math.max(0,p.act-dt);p.poseT-=dt;if(p.poseT<=0)p.pose=null;p.labelT-=dt;
@@ -37,7 +37,9 @@ function step(dt){msgT=Math.max(0,msgT-dt);shake=Math.max(0,shake-dt);for(const 
 // ---------- 반복 ----------
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(!paused&&(state==='serve'||state==='rally'||state==='point')){const n=Math.max(1,Math.ceil(dt*120));for(let i=0;i<n;i++)step(dt/n);}
+  if(ONL.role==='client')netClientFrame(now); // 방에 들어간 기기: 계산은 방장 기기가 하고, 받은 화면을 그린다
+  else if((!paused||ONL.role==='host')&&playing()){const n=Math.max(1,Math.ceil(dt*120));for(let i=0;i<n;i++)step(dt/n);} // 방 경기는 멈추지 않는다
+  if(ONL.role==='host')netHostFrame(now);
   draw(now/1000);requestAnimationFrame(loop);}
-window.__bv={get state(){return state},get score(){return score},get ball(){return ball},get P(){return P},startMatch,step,cfg,get msg(){return msg}};
+window.__bv={ONL,get state(){return state},get score(){return score},get ball(){return ball},get P(){return P},startMatch,step,cfg,get msg(){return msg}};
 requestAnimationFrame(loop);
